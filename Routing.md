@@ -87,10 +87,10 @@ You can use the above route names to generate [JSON API link](http://jsonapi.org
 ``` php
 
 /** @var Neomerx\JsonApi\Contracts\Document\LinkInterface $link */
-$link = $this->linkTo()->index('api::posts');
-$link = $this->linkTo()->resource('api::posts', '1');
-$link = $this->linkTo()->relatedResource('api::posts', '1', 'author');
-$link = $this->linkTo()->relationship('api::posts', '1', 'author');
+$link = $this->linkTo()->index('api-v1::posts');
+$link = $this->linkTo()->resource('api-v1::posts', '1');
+$link = $this->linkTo()->relatedResource('api-v1::posts', '1', 'author');
+$link = $this->linkTo()->relationship('api-v1::posts', '1', 'author');
 ```
 
 All these methods accept two optional arguments. The first is additional route/query parameters, and the second
@@ -98,7 +98,7 @@ is `meta` to attach to the generated link object. For example:
 
 ``` php
 $link = $this->linkTo()->index(
-  'api::posts',
+  'api-v1::posts',
   // query parameters
   ['page' => ['number' => 1]],
   // meta
