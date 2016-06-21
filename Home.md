@@ -33,31 +33,28 @@ endpoints by using the `json-api` middleware. This middleware ensures that:
 
 Your route group represents the group of JSON API resources that are available within your API. Each *resource type*
 relates directly to a PHP object class. We refer to instances of JSON API resource types as *resources*, and instances
-of your PHP classes as *records*. For each resource type you have:
+of your PHP classes as *records*. 
+
+There's a lot that needs to happen on a per-resource-type basis. Our approach is to split this up into a number of single-purpose units per resource-type. These are:
 
 1. A **request** that handles validation of query parameters that are acceptable for the specific
 resource type, as well as parsing HTTP request body content. This operates along the lines of
 [Laravel form request validation](https://laravel.com/docs/5.2/validation#form-request-validation) in that the
 request is handled prior to your controller method.
-2. **Validators** that are injected into the request so that it knows how to validate HTTP request content for the
-specific resource type, and filter query parameters for index requests.
-3. A **controller** that receives the validated and parsed request object and handles any specific application logic
-before returning the correct JSON API response using our response factory.
-4. A **schema** that converts a record into its JSON API resource representation when that response is encoded to its
-JSON representation.
+2. **Validators** that are injected into the request so that it knows how to validate HTTP request content for the specific resource type, and filter query parameters for index requests.
+3. A **schema** that converts a record into its JSON API resource representation when the response is encoded.
 
 Optionally you can also have the following per resource type:
 
-1. An **authorizer**, which if injected into a request will handle checking whether the client has the authority to
-carry out the request.
-2. A **hydrator** that contains the logic for transferring data from a resource received from a client into a record.
-This is used within the controller and is useful to keep your controller lightweight.
+1. An **authorizer**, which if injected into a request will handle checking whether the client has the authority to carry out the request.
+2. A **hydrator** that contains the logic for transferring data from a resource received from a client into a record. This is used within the controller and is useful to keep your controller lightweight.
+3. For Eloquent models a **search** unit that deals with listing multiple resources on the `index` route.
+
+This may sound like a lot of units, but we believe the single purpose approach makes these highly testable and easy to reason about! 
 
 #### Why *Records* not *Models*?
 
-In Laravel the phrase *model* is potentially confusing with Eloquent models. While some applications might solely
-encode Eloquent models to JSON API resources, others will use a mixture of Eloquent models and other PHP classes, or
-might not even be using Eloquent models.
+In Laravel the phrase *model* is potentially confusing with Eloquent models. While some applications might solely encode Eloquent models to JSON API resources, others will use a mixture of Eloquent models and other PHP classes, or might not even be using Eloquent models.
 
 So we decided to refer to PHP object instances that are converted to JSON API resources as *records*.
 
