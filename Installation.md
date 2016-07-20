@@ -3,8 +3,7 @@
 Install using [Composer](http://getcomposer.org):
 
 ``` bash
-$ composer require cloudcreativity/json-api:dev-feature/jj-abrams
-$ composer require cloudcreativity/laravel-json-api:dev-feature/jj-abrams
+$ composer require cloudcreativity/laravel-json-api
 ```
 
 Add the package service provider to your `config/app.php` providers array.
