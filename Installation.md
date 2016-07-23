@@ -74,7 +74,7 @@ class Handler extends ExceptionHandler
     public function render($request, Exception $e)
     {
       if ($this->isJsonApi()) {
-        return $this->renderJsonApi($request, Exception $e);
+        return $this->renderJsonApi($request, $e);
       }
 
       // do standard exception rendering here...
