@@ -33,16 +33,6 @@ Then publish the package config file:
 $ php artisan vendor:publish --provider="CloudCreativity\LaravelJsonApi\ServiceProvider"
 ```
 
-## Configuration
-
-Two configuration files are published:
-
-1. `json-api.php` which contains your application's configuration for the JSON API integration.
-2. `json-api-errors.php` which contains array representations of JSON API errors that are returned by this
-package's validators if there are errors in the HTTP request content received from a client.
-
-> Configuration settings are described in each chapter of this documentation.
-
 ## Exception Handling
 
 Parts of the package throw exceptions to abort execution and render JSON API errors. Your will therefore need to
