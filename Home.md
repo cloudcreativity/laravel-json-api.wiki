@@ -21,7 +21,7 @@ available to download, view the code and play around with as needed.
 
 ## Theory of Operation
 
-Your application will have one (or many) APIs that conform to the JSON API spec. You define an API in your via the router, while JSON API settings are configured in a config file for each API.
+Your application will have one (or many) APIs that conform to the JSON API spec. You define an API in your via routes, while JSON API settings are configured in a config file for each API. If you have multiple APIs, each has a unique *name*.
 
 A JSON API contains a number of *resource types* that are available within your API. Each resource type
 relates directly to a PHP object class. We refer to instances of JSON API resource types as *resources*, and instances of your PHP classes as *records*. 
@@ -33,7 +33,7 @@ Each resource type has the following units that serve a particular purpose:
 3. **Schema**: Serializes a record into its JSON API representation.
 4. **Validators**: Provides validator instances to validate JSON API query parameters and HTTP content body.
 
-Optionally you can also add an `Authorizer` instance for resources to authorize incoming JSON API requests.
+Optionally you can also add an **Authorizer** instance to authorize incoming JSON API request, either for multiple resource types or for a specific resource type.
 
 This may sound like a lot of units, but we believe the single purpose approach makes these highly testable and easy to reason about! 
 
@@ -45,7 +45,9 @@ We expect you to store units within this namespace in one of two ways:
 
 1. **By Resource**: You have a namespace per resource type and the units for the type are stored in this namespace. E.g. for a `posts` resource you would have `App\JsonApi\Posts\{Adapter,Schema...}`
 
-2. **By Unit**: You have a namespace per JSON API unit, with the classes named according to the the resource type. E.g. for a `posts` resource you would have `App\JsonApi\{Adapters,Schemas...}\Posts`
+2. **By Unit**: You have a namespace per JSON API unit, with the classes named according to the the resource type. E.g. for a `posts` resource you would have `App\JsonApi\{Adapters,Schemas...}\Post`
+
+For both, note that the namespace is plural, and the class name is singular. The package includes generator Artisan commands to keep this simple.
 
 ### Why *Records* not *Models*?
 
