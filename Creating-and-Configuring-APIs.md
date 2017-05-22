@@ -1,3 +1,5 @@
+# Creating and Configuring APIs
+
 ## Generating an API
 
 To generate your first API in your application:
@@ -32,6 +34,38 @@ For example, if your application had two Eloquent models - `Post` and `Comment` 
   'comments' => \App\Comment::class,
 ]
 ```
+
+## Content Negotiation
+
+The JSON API spec defines [content negotiation](http://jsonapi.org/format/#content-negotiation) that must occur
+between the client and the server. This is handled by this package based on your API's `codecs` configuration.
+
+The generated API file contains a sensible default, for example:
+
+``` php
+'codecs' => [
+  'encoders' => [
+    'application/vnd.api+json',
+    'text/plain' => JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES,
+  ],
+  'decoders' => [
+    'application/vnd.api+json',
+  ],
+],
+```
+
+### Encoders
+
+In the example, the config tells the codec matcher that the `application/vnd.api+json` and
+`text/plain` are valid `Accept` headers, along with how to encode responses for each type. If the client sends an `Accept` media type that is not recognised, a `406 Not Acceptable` response will be sent.
+
+> The options for how to encode responses for each media type are the same as the options for PHP's `json_encode()` function.
+
+### Decoders
+
+In the example, the config tells the codec matcher that the `application/vnd.api+json` is the only acceptable
+`Content-Type` that a client can submit. If a different media type is received, a `415 Unsupported Media Type`
+response will be sent.
 
 ## Other Configuration Settings
 
