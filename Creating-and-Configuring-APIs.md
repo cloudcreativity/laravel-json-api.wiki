@@ -1,5 +1,3 @@
-# Creating and Configuring APIs
-
 ## Generating an API
 
 To generate your first API in your application:
