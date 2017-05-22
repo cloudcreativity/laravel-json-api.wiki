@@ -1,5 +1,3 @@
-# Installation
-
 Install using [Composer](http://getcomposer.org):
 
 ``` bash
