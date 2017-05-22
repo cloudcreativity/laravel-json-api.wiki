@@ -4,9 +4,6 @@ Add [jsonapi.org](http://jsonapi.org) compliant APIs to your Laravel 5 applicati
 Based on the framework agnostic packages [neomerx/json-api](https://github.com/neomerx/json-api) and
 [cloudcreativity/json-api](https://github.com/cloudcreativity/json-api).
 
-> **Please note that this documentation relates to the next version of this package, which is currently on the
-`feature/jj-abrams` branch. This will be released as v0.4.0 shortly.**
-
 ## What is JSON API?
 
 From [jsonapi.org](http://jsonapi.org)
@@ -20,50 +17,38 @@ For full information on the spec, plus examples, see [http://jsonapi.org](http:/
 ## Demo
 
 We've created a simple [demo application](https://github.com/cloudcreativity/demo-laravel-json-api) that is
-available for to download, view the code and play around with as needed.
+available to download, view the code and play around with as needed.
 
 ## Theory of Operation
 
-Your application will have route group(s) that represent your API endpoints. These groups are defined as JSON API
-endpoints by using the `json-api` middleware. This middleware ensures that:
+Your application will have one (or many) APIs that conform to the JSON API spec. You define an API in your via the router, while JSON API settings are configured in a config file for each API.
 
-1. The client has included the [correct headers](http://jsonapi.org/format/#content-negotiation-clients) in its request.
-2. The definitions of how to convert PHP objects to JSON API resources for the route group are loaded.
-3. Other JSON API services, e.g. pagination, are set up.
+A JSON API contains a number of *resource types* that are available within your API. Each resource type
+relates directly to a PHP object class. We refer to instances of JSON API resource types as *resources*, and instances of your PHP classes as *records*. 
 
-Your route group represents the group of JSON API resources that are available within your API. Each *resource type*
-relates directly to a PHP object class. We refer to instances of JSON API resource types as *resources*, and instances
-of your PHP classes as *records*. 
+Each resource type has the following units that serve a particular purpose:
 
-There's a lot that needs to happen on a per-resource-type basis. Our approach is to split this up into a number of single-purpose units per resource-type. These are:
+1. **Adapter**: Defines how to load a record using a JSON API resource identifier, and how to query for many records when the client fetches many resources.
+2. **Hydrator**: Deserializes data from a JSON API resource into the record to which it relates.
+3. **Schema**: Serializes a record into its JSON API representation.
+4. **Validators**: Provides validator instances to validate JSON API query parameters and HTTP content body.
 
-1. A **request** that handles validation of query parameters that are acceptable for the specific
-resource type, as well as parsing HTTP request body content. This operates along the lines of
-[Laravel form request validation](https://laravel.com/docs/5.2/validation#form-request-validation) in that the
-request is handled prior to your controller method.
-2. **Validators** that are injected into the request so that it knows how to validate HTTP request content for the specific resource type, and filter query parameters for index requests.
-3. A **schema** that converts a record into its JSON API resource representation when the response is encoded.
-
-Optionally you can also have the following per resource type:
-
-1. An **authorizer**, which if injected into a request will handle checking whether the client has the authority to carry out the request.
-2. A **hydrator** that contains the logic for transferring data from a resource received from a client into a record. This is used within the controller and is useful to keep your controller lightweight.
-3. For Eloquent models a **search** unit that deals with listing multiple resources on the `index` route.
+Optionally you can also add an `Authorizer` instance for resources to authorize incoming JSON API requests.
 
 This may sound like a lot of units, but we believe the single purpose approach makes these highly testable and easy to reason about! 
 
-#### Why *Records* not *Models*?
+### Namespacing
+
+JSON API units are expected to be stored in a root namespace, which defaults to the `JsonApi` namespace in your application - e.g. `App\JsonApi`.
+
+We expect you to store units within this namespace in one of two ways:
+
+1. **By Resource**: You have a namespace per resource type and the units for the type are stored in this namespace. E.g. for a `posts` resource you would have `App\JsonApi\Posts\{Adapter,Schema...}`
+
+2. **By Unit**: You have a namespace per JSON API unit, with the classes named according to the the resource type. E.g. for a `posts` resource you would have `App\JsonApi\{Adapters,Schemas...}\Posts`
+
+### Why *Records* not *Models*?
 
 In Laravel the phrase *model* is potentially confusing with Eloquent models. While some applications might solely encode Eloquent models to JSON API resources, others will use a mixture of Eloquent models and other PHP classes, or might not even be using Eloquent models.
 
 So we decided to refer to PHP object instances that are converted to JSON API resources as *records*.
-
-## Namespaces
-
-The following base namespaces are used by this package:
-
-| Namespace | Details |
-| :-- | :-- |
-| `Neomerx\JsonApi` | The base framework-agnostic package. Provides encoding, codec matching and HTTP request header/parameter parsing. |
-| `CloudCreativity\JsonApi` | Extension framework-agnostic package, adding in HTTP body content validation, decoding to standard object interfaces, etc. |
-| `CloudCreativity\LaravelJsonApi` | Integrates both framework-agnostic packages for use in a Laravel application |
