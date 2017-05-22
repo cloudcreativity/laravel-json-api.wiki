@@ -1,5 +1,5 @@
 1. [Introduction](./)
 2. [Installation](./Installation)
-3. [API Namespaces & Services](./API-Namespaces-&-JSON-API-Service)
+3. [Creating APIs](./Creating-&-Configuring-APIs)
 4. [Routing](./Routing)
 5. [Content Negotiation](./Content-Negotiation)
