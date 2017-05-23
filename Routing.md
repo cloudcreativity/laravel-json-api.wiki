@@ -17,6 +17,19 @@ This API object is a helper object for registering JSON API resources.
 > If you are not using the `JsonApi` facade, resolve `CloudCreativity\LaravelJsonApi\Routing\ResourceRegistrar` from
 the service container instead.
 
+## Controller
+
+By default, routing will assume that the controller for a resource type is the resource type name suffixed with `Controller`. E.g. for a `posts` resource type, the controller will be `PostsController`. The options array to the `JsonApi::api` method takes the same options as a route group, so you can set the namespace using the `namespace` option.
+
+If you need to override the default name for a resource type's controller, use the `controller` option as follows:
+
+```php
+JsonApi::api('default', ['as' => 'api.', 'namespace' => 'My\Api'], function ($api, $router) {
+    $api->resource('posts', ['controller' => 'CustomPostsController']);
+    $api->resource('comments');
+});
+```
+
 ## Resource Routes
 
 The JSON API spec defines the routes for each resource type. Calling `$api->resource('posts')` will therefore
