@@ -129,3 +129,13 @@ JsonApi::api('default', ['as' => 'api.'], function ($api, $router) {
     ]);
 });
 ```
+
+## Id Constraints
+
+To constrain the `{resource_id}` route parameter for a specific resource, use the `id` option as follows:
+
+```php
+JsonApi::api('default', ['as' => 'api.'], function ($api, $router) {
+    $api->resource('posts', ['id' => '[\d]+');
+});
+```
